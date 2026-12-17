@@ -24,7 +24,10 @@
 @media (min-width: 769px) and (max-width: 1024px) {
   .highlights__cta { padding-top: 300px; padding-bottom: 70px; }
 }
-/* 모바일(768px 이하)은 원래 모습 그대로 */
+/* 모바일(768px 이하): 버튼 안쪽 여백과 글자 간격을 줄여 화면 폭에 맞게 */
+@media (max-width: 768px) {
+  .highlights__cta-btn { padding: 12px 24px; letter-spacing: 1px; }
+}
 
 
 /* ---------- 2. 관람코스 스포트라이트 ---------- */
