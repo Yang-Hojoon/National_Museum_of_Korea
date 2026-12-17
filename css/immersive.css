@@ -19,14 +19,12 @@
   /* 넓어진 공간에 맞춰 버튼을 조금 크게 */
   .highlights__cta-btn { font-size: 0.85rem; padding: 18px 46px; }
 }
-/* 태블릿 세로(769~1024px): 버튼은 그대로, 아래 여백만 조금 넓게 (60 → 110px) */
+/* 태블릿 세로(769~1024px): 버튼 크기는 그대로, 카드 아래 여백을 넓히고 버튼을 그 가운데에 배치
+   (카드 아래 ~ 버튼 약 50px, 버튼 ~ 섹션 끝 약 50px) */
 @media (min-width: 769px) and (max-width: 1024px) {
-  .highlights__cta { padding-bottom: 110px; }
+  .highlights__cta { padding-top: 300px; padding-bottom: 70px; }
 }
-/* 모바일(768px 이하): 버튼 안쪽 여백과 글자 간격을 줄여 화면 폭에 맞게 */
-@media (max-width: 768px) {
-  .highlights__cta-btn { padding: 12px 24px; letter-spacing: 1px; }
-}
+/* 모바일(768px 이하)은 원래 모습 그대로 */
 
 
 /* ---------- 2. 관람코스 스포트라이트 ---------- */
