@@ -9,9 +9,15 @@
 
 /* ---------- 1. 하이라이트 아래쪽 여백 (PC만) ---------- */
 @media (min-width: 1025px) {
-  /* 카드 아래쪽이 어둠 속으로 사라지는 구간은 원래 길이(250px)를 유지해 유물 이름이 가려지지 않게 하고,
-     대신 버튼 위아래 어두운 여백을 늘려(아래 60 → 140px) 다음 섹션까지 여유 있게 이어지도록 함 */
-  .highlights__cta { padding-top: 370px; padding-bottom: 140px; }  /* 버튼 위아래 여백을 함께 늘려 버튼이 가운데에 오도록 */
+  /* 여백은 늘리되, 카드가 어둠 속으로 사라지는 그라데이션은 원래 범위(위에서 0 → 약 220px)를 그대로 유지
+     → 그라데이션이 끝난 아래쪽은 같은 색(#0a0a0a)이 이어짐 */
+  .highlights__cta {
+    padding-top: 420px;      /* 카드 아래 ~ 버튼 위: 약 170px */
+    padding-bottom: 190px;   /* 버튼 아래: 약 170px (기존 60px) */
+    background: linear-gradient(to bottom, rgba(10,10,10,0) 0, #0a0a0a 220px);
+  }
+  /* 넓어진 공간에 맞춰 버튼을 조금 크게 */
+  .highlights__cta-btn { font-size: 0.85rem; padding: 18px 46px; }
 }
 
 
@@ -22,8 +28,16 @@
   position: absolute; inset: 0;
   pointer-events: none;          /* 카드 클릭을 막지 않도록 */
   /* 빛의 범위를 좁히고(520 → 340px) 세기를 낮춤 (0.03), 색은 중립적인 흰빛 */
+  /* 단계를 촘촘히 나눠 가운데에서 바깥으로 천천히 옅어지게 해서 경계선(층)이 덜 보이도록 */
   background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
-              rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01) 45%, transparent 75%);
+              rgba(255,255,255,0.030) 0%,
+              rgba(255,255,255,0.027) 12%,
+              rgba(255,255,255,0.021) 26%,
+              rgba(255,255,255,0.014) 42%,
+              rgba(255,255,255,0.008) 58%,
+              rgba(255,255,255,0.004) 72%,
+              rgba(255,255,255,0.0015) 86%,
+              rgba(255,255,255,0) 100%);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
