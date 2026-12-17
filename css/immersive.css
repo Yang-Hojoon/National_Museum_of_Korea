@@ -7,17 +7,25 @@
    - '동작 줄이기' 설정 사용자는 움직임을 끔 (맨 아래)
    ========================================================= */
 
-/* ---------- 1. 하이라이트 아래쪽 여백 (PC만) ---------- */
+/* ---------- 1. 하이라이트 아래쪽 여백·버튼 ---------- */
+/* PC(1025px 이상): 여백은 늘리되, 카드가 어둠 속으로 사라지는 그라데이션은 원래 범위(약 220px)를 유지
+   ※ 가로로 든 태블릿처럼 화면 너비가 1025px 이상이면 PC와 같게 보임 */
 @media (min-width: 1025px) {
-  /* 여백은 늘리되, 카드가 어둠 속으로 사라지는 그라데이션은 원래 범위(위에서 0 → 약 220px)를 그대로 유지
-     → 그라데이션이 끝난 아래쪽은 같은 색(#0a0a0a)이 이어짐 */
   .highlights__cta {
-    padding-top: 420px;      /* 카드 아래 ~ 버튼 위: 약 170px */
-    padding-bottom: 190px;   /* 버튼 아래: 약 170px (기존 60px) */
+    padding-top: 370px;      /* 카드 아래 ~ 버튼 위: 약 120px */
+    padding-bottom: 140px;   /* 버튼 아래: 약 120px (기존 60px) */
     background: linear-gradient(to bottom, rgba(10,10,10,0) 0, #0a0a0a 220px);
   }
   /* 넓어진 공간에 맞춰 버튼을 조금 크게 */
   .highlights__cta-btn { font-size: 0.85rem; padding: 18px 46px; }
+}
+/* 태블릿 세로(769~1024px): 버튼은 그대로, 아래 여백만 조금 넓게 (60 → 110px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .highlights__cta { padding-bottom: 110px; }
+}
+/* 모바일(768px 이하): 버튼 안쪽 여백과 글자 간격을 줄여 화면 폭에 맞게 */
+@media (max-width: 768px) {
+  .highlights__cta-btn { padding: 12px 24px; letter-spacing: 1px; }
 }
 
 
